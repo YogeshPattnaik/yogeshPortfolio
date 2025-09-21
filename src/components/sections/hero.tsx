@@ -19,7 +19,7 @@ export function Hero() {
                 data-ai-hint={avatarImage.imageHint}
                 width={200}
                 height={200}
-                className="rounded-full object-cover border-4 border-white/50 shadow-lg"
+                className="rounded-full object-cover border-4 border-white/50 shadow-lg aspect-square"
               />
             )}
           </div>

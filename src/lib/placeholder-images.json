@@ -2,8 +2,8 @@
   "placeholderImages": [
     {
       "id": "avatar",
-      "description": "A portrait of the portfolio owner.",
-      "imageUrl": "https://picsum.photos/seed/avatar123/200/200",
+      "description": "A portrait of the portfolio owner, Yogesh Pattnaik.",
+      "imageUrl": "https://storage.googleapis.com/stabl-media/373b53f9-1d22-4a77-8d99-251f2f35f29c/original.jpeg",
       "imageHint": "professional portrait"
     }
   ]
