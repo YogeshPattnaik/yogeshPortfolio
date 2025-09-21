@@ -4,7 +4,7 @@ export const experienceData = [
   {
     id: 1,
     date: "2021 - Present",
-    title: "Senior Software Developer",
+    title: "Senior Software Developer / Team Lead",
     company: "Tech Solutions Inc.",
     description: "Leading the development of a large-scale enterprise application using React, Node.js, and GraphQL. Mentoring junior developers and implementing best practices for code quality and performance.",
   },

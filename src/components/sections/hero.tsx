@@ -25,13 +25,13 @@ export function Hero() {
           </div>
           <div className="md:col-span-2 text-center md:text-left">
             <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight">
-              Jane Doe
+              Yogesh Pattnaik
             </h1>
             <p className="mt-2 text-xl md:text-2xl text-primary font-medium">
-              Senior Software Developer
+              Senior Software Developer & Team Lead
             </p>
             <p className="mt-4 text-muted-foreground max-w-xl mx-auto md:mx-0">
-              With over 6 years of professional experience, I specialize in building modern, scalable web applications. My expertise lies in full-stack development, with a passion for creating intuitive user interfaces and robust backend systems.
+              With over 6 years of professional experience, I specialize in building modern, scalable web applications. My expertise lies in full-stack development, with a passion for creating intuitive user interfaces, robust backend systems, and leading project teams to success.
             </p>
             <div className="mt-6 flex gap-4 justify-center md:justify-start">
               <Button asChild>
