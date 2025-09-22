@@ -4,14 +4,12 @@ import { useEffect, useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { sendContactMessage } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
-import { useSound } from "@/hooks/use-sound";
-
 import { Section } from "@/components/shared/section";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
+import { SoundButton } from "@/components/shared/sound-button";
 import { Send } from "lucide-react";
 
 const initialState = {
@@ -21,13 +19,12 @@ const initialState = {
 
 function SubmitButton() {
   const { pending } = useFormStatus();
-  const [playClick] = useSound("/sounds/robotic-click.mp3");
 
   return (
-    <Button type="submit" disabled={pending} className="w-full" onClick={() => playClick()}>
+    <SoundButton type="submit" disabled={pending} className="w-full">
       {pending ? "Sending..." : "Send Message"}
       <Send className="ml-2 h-4 w-4" />
-    </Button>
+    </SoundButton>
   );
 }
 

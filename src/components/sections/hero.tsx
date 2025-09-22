@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { Section } from "@/components/shared/section";
 import { GlassCard } from "@/components/ui/glass-card";
-import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
   Dialog,
@@ -13,14 +12,13 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 import { ZoomIn, ZoomOut, RotateCcw, X } from "lucide-react";
-import { useSound } from "@/hooks/use-sound";
+import { SoundButton } from "@/components/shared/sound-button";
+import { Button } from "@/components/ui/button";
 
 export function Hero() {
   const avatarImage = PlaceHolderImages.find((img) => img.id === "avatar");
   const [scale, setScale] = useState(1);
   const [isOpen, setIsOpen] = useState(false);
-  const [playClick] = useSound("/sounds/robotic-click.mp3");
-
 
   const handleZoomIn = () => setScale((prev) => Math.min(prev * 1.2, 3));
   const handleZoomOut = () => setScale((prev) => Math.max(prev / 1.2, 0.5));
@@ -86,12 +84,12 @@ export function Hero() {
               With over 6 years of professional experience, I specialize in building modern, scalable web applications. My expertise lies in full-stack development, with a passion for creating intuitive user interfaces, robust backend systems, and leading project teams to success.
             </p>
             <div className="mt-6 flex gap-4 justify-center md:justify-start">
-              <Button asChild onClick={() => playClick()}>
+              <SoundButton asChild>
                 <a href="#projects">View My Work</a>
-              </Button>
-              <Button variant="outline" asChild onClick={() => playClick()}>
+              </SoundButton>
+              <SoundButton variant="outline" asChild>
                 <a href="#contact">Get in Touch</a>
-              </Button>
+              </SoundButton>
             </div>
           </div>
         </div>
