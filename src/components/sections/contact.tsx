@@ -4,6 +4,7 @@ import { useEffect, useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { sendContactMessage } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
+import { useSound } from "@/hooks/use-sound";
 
 import { Section } from "@/components/shared/section";
 import { GlassCard } from "@/components/ui/glass-card";
@@ -20,8 +21,10 @@ const initialState = {
 
 function SubmitButton() {
   const { pending } = useFormStatus();
+  const [playClick] = useSound("/sounds/robotic-click.mp3");
+
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" disabled={pending} className="w-full" onClick={() => playClick()}>
       {pending ? "Sending..." : "Send Message"}
       <Send className="ml-2 h-4 w-4" />
     </Button>

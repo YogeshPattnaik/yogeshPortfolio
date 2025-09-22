@@ -13,11 +13,14 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 import { ZoomIn, ZoomOut, RotateCcw, X } from "lucide-react";
+import { useSound } from "@/hooks/use-sound";
 
 export function Hero() {
   const avatarImage = PlaceHolderImages.find((img) => img.id === "avatar");
   const [scale, setScale] = useState(1);
   const [isOpen, setIsOpen] = useState(false);
+  const [playClick] = useSound("/sounds/robotic-click.mp3");
+
 
   const handleZoomIn = () => setScale((prev) => Math.min(prev * 1.2, 3));
   const handleZoomOut = () => setScale((prev) => Math.max(prev / 1.2, 0.5));
@@ -38,7 +41,7 @@ export function Hero() {
                       data-ai-hint={avatarImage.imageHint}
                       width={200}
                       height={200}
-                      className="rounded-full object-cover border-4 border-white/50 shadow-lg aspect-square"
+                      className="rounded-full object-cover border-4 border-primary/50 shadow-lg aspect-square"
                     />
                   </button>
                 </DialogTrigger>
@@ -83,10 +86,10 @@ export function Hero() {
               With over 6 years of professional experience, I specialize in building modern, scalable web applications. My expertise lies in full-stack development, with a passion for creating intuitive user interfaces, robust backend systems, and leading project teams to success.
             </p>
             <div className="mt-6 flex gap-4 justify-center md:justify-start">
-              <Button asChild>
+              <Button asChild onClick={() => playClick()}>
                 <a href="#projects">View My Work</a>
               </Button>
-              <Button variant="outline" asChild>
+              <Button variant="outline" asChild onClick={() => playClick()}>
                 <a href="#contact">Get in Touch</a>
               </Button>
             </div>

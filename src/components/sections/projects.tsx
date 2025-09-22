@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import { getRepositories, GitHubRepo } from "@/lib/github";
+import { SoundButton } from "@/components/shared/sound-button";
 
 // A function to extract a readable name from a GitHub URL
 function getProjectNameFromUrl(url: string) {
@@ -89,12 +90,12 @@ export async function Projects() {
                 </div>
               )}
               <div className="mt-6">
-                <Button variant="outline" asChild className="w-full">
+                <SoundButton variant="outline" asChild className="w-full">
                   <a href={project.html_url} target="_blank" rel="noopener noreferrer">
                     View on GitHub
                     <ArrowUpRight className="ml-2 h-4 w-4 transform-gpu transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
-                </Button>
+                </SoundButton>
               </div>
             </GlassCard>
           ))
