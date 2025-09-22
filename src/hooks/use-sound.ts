@@ -20,9 +20,13 @@ export const useSound = (src: string, { volume = 1, playbackRate = 1 } = {}) => 
   const play = useCallback(() => {
     if (audio) {
       audio.currentTime = 0;
-      audio.play().catch(e => console.error("Failed to play sound:", e));
+      audio.play().catch(e => {
+        // Silently catch the error to prevent console spam if the file is missing.
+        // The user will need to upload the sound file for it to work.
+        console.warn(`Could not play sound: ${src}. Please ensure the file exists.`);
+      });
     }
-  }, [audio]);
+  }, [audio, src]);
 
   return [play];
 };
