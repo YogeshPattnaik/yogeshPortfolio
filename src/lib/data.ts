@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Instagram } from "lucide-react";
 
 export const experienceData = [
   {
@@ -48,18 +48,18 @@ export const socialLinks = [
     id: "github",
     label: "GitHub",
     icon: Github,
-    href: "https://github.com",
+    href: "https://github.com/YogeshPattnaik",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     icon: Linkedin,
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/yogesh-pattnaik-83a13a1b0/?originalSubdomain=in",
   },
   {
-    id: "twitter",
-    label: "Twitter",
-    icon: Twitter,
-    href: "https://twitter.com",
+    id: "instagram",
+    label: "Instagram",
+    icon: Instagram,
+    href: "https://www.instagram.com/yogi_feb_06/",
   },
 ];
