@@ -24,7 +24,8 @@ export async function getRepositories(): Promise<GitHubRepo[]> {
   const username = process.env.GITHUB_USERNAME;
 
   if (!username) {
-    throw new Error("GITHUB_USERNAME environment variable is not set.");
+    console.warn("GITHUB_USERNAME environment variable is not set. Using a default placeholder.");
+    return []; // Return empty array if username is not set.
   }
 
   const response = await fetch(`${GITHUB_API_URL}/users/${username}/repos?sort=pushed&per_page=100`, {

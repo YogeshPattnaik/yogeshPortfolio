@@ -4,7 +4,7 @@ import { highlightImpactfulProjects } from "@/ai/flows/highlight-impactful-proje
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
-import { getRepositories } from "@/lib/github";
+import { getRepositories, GitHubRepo } from "@/lib/github";
 
 // A function to extract a readable name from a GitHub URL
 function getProjectNameFromUrl(url: string) {
@@ -18,50 +18,79 @@ function getProjectNameFromUrl(url: string) {
 }
 
 export async function Projects() {
-  let impactfulProjects: string[] = [];
+  let projects: (GitHubRepo | { html_url: string })[] = [];
   let error: string | null = null;
+  let title = "Impactful Projects";
+  let description = "Highlighting my most significant projects, curated by AI.";
 
   try {
     const repos = await getRepositories();
     const repoUrls = repos.map(repo => repo.html_url);
-    const result = await highlightImpactfulProjects({ repositories: repoUrls });
-    impactfulProjects = result.impactfulProjects || [];
-  } catch (e) {
-    console.error(e);
-    error = "Could not fetch projects from GitHub. Please check the username in the .env file and try again.";
-  }
 
+    // Check if the API key is present
+    if (process.env.GEMINI_API_KEY) {
+      const result = await highlightImpactfulProjects({ repositories: repoUrls });
+      // Filter original repos to keep their data based on impactful URLs
+      const impactfulUrls = new Set(result.impactfulProjects || []);
+      projects = repos.filter(repo => impactfulUrls.has(repo.html_url));
+      description = `Highlighting ${projects.length} of my most significant projects, curated by AI.`;
+    } else {
+      // Fallback if no API key is provided
+      title = "Latest Projects";
+      description = "My most recently updated projects on GitHub.";
+      projects = repos.slice(0, 6); // Show latest 6 repos
+      error = "GEMINI_API_KEY is not set. Showing latest projects as a fallback. Add the key to your .env file to enable AI-powered curation.";
+    }
+  } catch (e: any) {
+    console.error(e);
+    // General error handling
+    if (e.message.includes("GEMINI_API_KEY")) {
+       error = "Could not verify Gemini API Key. Please add it to your .env file to enable AI-powered curation.";
+    } else {
+       error = "Could not fetch projects from GitHub. Please check the username in the .env file and try again.";
+    }
+    title = "Latest Projects";
+    description = "There was an error fetching projects. Showing latest as a fallback.";
+    // Attempt to get repos even if AI fails
+    try {
+      const repos = await getRepositories();
+      projects = repos.slice(0, 6);
+    } catch (repoError) {
+      console.error(repoError);
+    }
+  }
 
   return (
     <Section id="projects">
       <div className="text-center">
-        <h2 className="text-3xl font-bold font-headline">Impactful Projects</h2>
-        <p className="mt-2 text-muted-foreground">
-          {error ? "There was an error." : `Highlighting ${impactfulProjects.length} of my most significant projects, curated by AI.`}
-        </p>
+        <h2 className="text-3xl font-bold font-headline">{title}</h2>
+        <p className="mt-2 text-muted-foreground">{description}</p>
       </div>
-      <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {error ? (
-           <div className="md:col-span-2 lg:col-span-3 text-center p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-             <p className="text-destructive">{error}</p>
-           </div>
-        ) : impactfulProjects.length > 0 ? (
-          impactfulProjects.map((repoUrl) => (
-            <GlassCard key={repoUrl} className="p-6 flex flex-col group">
+      
+      {error && (
+        <div className="mt-8 text-center p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+          <p className="text-yellow-700 dark:text-yellow-300 text-sm">{error}</p>
+        </div>
+      )}
+
+      <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {projects.length > 0 ? (
+          projects.map((project) => (
+            <GlassCard key={project.html_url} className="p-6 flex flex-col group">
               <h3 className="font-bold text-lg truncate">
-                {getProjectNameFromUrl(repoUrl)}
+                {getProjectNameFromUrl(project.html_url)}
               </h3>
               <p className="text-sm text-muted-foreground mt-1 flex-grow">
-                An AI-selected repository demonstrating key skills and project impact.
+                {'description' in project && project.description ? project.description : "A repository showcasing key skills and project impact."}
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Badge variant="secondary">React</Badge>
-                <Badge variant="secondary">TypeScript</Badge>
-                <Badge variant="secondary">AI</Badge>
-              </div>
+              {'language' in project && project.language && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Badge variant="secondary">{project.language}</Badge>
+                </div>
+              )}
               <div className="mt-6">
                 <Button variant="outline" asChild className="w-full">
-                  <a href={repoUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={project.html_url} target="_blank" rel="noopener noreferrer">
                     View on GitHub
                     <ArrowUpRight className="ml-2 h-4 w-4 transform-gpu transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
@@ -69,11 +98,11 @@ export async function Projects() {
               </div>
             </GlassCard>
           ))
-        ) : (
+        ) : !error ? (
           <div className="md:col-span-2 lg:col-span-3 text-center">
-            <p className="text-muted-foreground">No impactful projects could be determined at this time.</p>
+            <p className="text-muted-foreground">No projects could be determined at this time.</p>
           </div>
-        )}
+        ) : null}
       </div>
     </Section>
   );
