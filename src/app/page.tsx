@@ -6,6 +6,7 @@ import { Education } from "@/components/sections/education";
 import { Socials } from "@/components/sections/socials";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/shared/footer";
+import { Skills } from "@/components/sections/skills";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <Header />
       <main className="flex flex-col items-center">
         <Hero />
+        <Skills />
         <Experience />
         <Projects />
         <Education />

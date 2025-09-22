@@ -39,6 +39,10 @@ export const educationData = [
     }
 ];
 
+export const skills = [
+  "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "GraphQL", "Python", "Django", "AWS", "Docker", "Git", "Agile"
+];
+
 export const socialLinks = [
   {
     id: "github",

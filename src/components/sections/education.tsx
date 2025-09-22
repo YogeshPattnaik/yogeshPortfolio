@@ -1,9 +1,25 @@
 import { Section } from "@/components/shared/section";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GraduationCap } from "lucide-react";
-import { educationData } from "@/lib/data";
+import { getResumeData } from "@/lib/resume";
 
-export function Education() {
+export async function Education() {
+  const { resumeData, error } = await getResumeData();
+  const educationData = resumeData?.education || [];
+
+  if (error && educationData.length === 0) {
+    return (
+      <Section id="education">
+        <h2 className="text-3xl font-bold text-center font-headline mb-12">
+          Education
+        </h2>
+        <div className="text-center p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+          <p className="text-yellow-700 dark:text-yellow-300 text-sm">{error}</p>
+        </div>
+      </Section>
+    );
+  }
+
   return (
     <Section id="education">
       <h2 className="text-3xl font-bold text-center font-headline mb-12">
