@@ -21,8 +21,8 @@ export function Experience() {
             >
               <div className="hidden md:flex w-1/2" />
               <div className="hidden md:flex justify-center w-12">
-                <div className="z-10 bg-primary text-primary-foreground w-10 h-10 rounded-full flex items-center justify-center">
-                  <Briefcase className="w-5 h-5" />
+                <div className="z-10 bg-background border-2 border-primary w-10 h-10 rounded-full flex items-center justify-center">
+                  <Briefcase className="w-5 h-5 text-primary" />
                 </div>
               </div>
               <div className="w-full md:w-1/2">

@@ -4,8 +4,8 @@
     {
       "id": "avatar",
       "description": "A portrait of the portfolio owner, Yogesh Pattnaik.",
-      "imageUrl": "https://picsum.photos/seed/YogeshPattnaik/200/200",
-      "imageHint": "professional portrait"
+      "imageUrl": "https://images.unsplash.com/photo-1531339728284-36a5c8b164f1?q=80&w=200&h=200&fit=crop",
+      "imageHint": "man ocean"
     }
   ]
 }
