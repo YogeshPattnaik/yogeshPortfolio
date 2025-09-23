@@ -27,6 +27,8 @@ export default {
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
+          'bg-light': 'var(--card-bg-light)',
+          'bg-dark': 'var(--card-bg-dark)',
         },
         popover: {
           DEFAULT: 'hsl(var(--popover))',

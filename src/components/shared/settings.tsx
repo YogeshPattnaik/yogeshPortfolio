@@ -40,6 +40,7 @@ export function Settings() {
       if (storedTransparency) {
         const value = parseFloat(storedTransparency);
         setTransparency(value);
+        root.style.setProperty('--card-bg-light', `hsla(0, 0%, 100%, ${value})`);
         root.style.setProperty('--card-bg-dark', `hsla(230, 20%, 12%, ${value})`);
       }
 
@@ -61,6 +62,7 @@ export function Settings() {
     const newTransparency = value[0];
     setTransparency(newTransparency);
     const root = document.documentElement;
+    root.style.setProperty('--card-bg-light', `hsla(0, 0%, 100%, ${newTransparency})`);
     root.style.setProperty('--card-bg-dark', `hsla(230, 20%, 12%, ${newTransparency})`);
     localStorage.setItem("glass-transparency", newTransparency.toString());
   };
@@ -75,9 +77,9 @@ export function Settings() {
 
   const handleAnimationChange = (value: AnimationPattern) => {
     setAnimation(value);
-    document.documentElement.classList.remove("anim-pulse", "anim-flicker", "anim-chase");
+    document.body.classList.remove("anim-pulse", "anim-flicker", "anim-chase");
     if (value !== "none") {
-      document.documentElement.classList.add(`anim-${value}`);
+      document.body.classList.add(`anim-${value}`);
     }
     localStorage.setItem("animation-pattern", value);
   }
