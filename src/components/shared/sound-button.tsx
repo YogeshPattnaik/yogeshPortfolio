@@ -6,7 +6,7 @@ import { useSound } from "@/hooks/use-sound";
 
 const SoundButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ onClick, ...props }, ref) => {
-    const [playClick] = useSound("/sounds/robotic-click.mp3");
+    const [playClick] = useSound("/sounds/video-game-select.mp3");
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       playClick();
