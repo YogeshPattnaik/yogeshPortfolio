@@ -76,6 +76,7 @@
     pointer-events: none;
     background-attachment: fixed;
     opacity: 0;
+    transition: opacity 1s ease-in-out;
   }
   
   body::before {
@@ -86,10 +87,10 @@
     background-image: radial-gradient(circle at 90% 80%, hsl(var(--primary) / 0.2), transparent 40%);
   }
 
-  .anim-pulse body::before, .anim-pulse body::after { animation: pulse 8s infinite alternate; }
-  .anim-flicker body::before, .anim-flicker body::after { animation: flicker 4s infinite; }
-  .anim-chase body::before { animation: chase-a 6s infinite; }
-  .anim-chase body::after { animation: chase-b 6s infinite; }
+  .anim-pulse body::before, .anim-pulse body::after { animation: pulse 8s infinite alternate; opacity: 1; }
+  .anim-flicker body::before, .anim-flicker body::after { animation: flicker 4s infinite; opacity: 1; }
+  .anim-chase body::before { animation: chase-a 6s infinite; opacity: 1; }
+  .anim-chase body::after { animation: chase-b 6s infinite; opacity: 1; }
 }
 
 @keyframes pulse {

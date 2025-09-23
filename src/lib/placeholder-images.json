@@ -1,10 +1,9 @@
-
 {
   "placeholderImages": [
     {
       "id": "avatar",
       "description": "A portrait of the portfolio owner, Yogesh Pattnaik.",
-      "imageUrl": "/images/profile_picture.jpeg",
+      "imageUrl": "/images/portfolio_image.jpeg",
       "imageHint": "man ocean"
     }
   ]

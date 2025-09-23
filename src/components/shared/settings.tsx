@@ -30,32 +30,32 @@ export function Settings() {
 
   useEffect(() => {
     setIsMounted(true);
-    const root = document.documentElement;
-    const body = document.body;
+  }, []);
 
-    const storedTransparency = localStorage.getItem("glass-transparency");
-    if (storedTransparency) {
-      const value = parseFloat(storedTransparency);
-      setTransparency(value);
-      root.style.setProperty('--card-bg-dark', `hsla(230, 20%, 12%, ${value})`);
-    }
+  useEffect(() => {
+    if (isMounted) {
+      const root = document.documentElement;
+      
+      const storedTransparency = localStorage.getItem("glass-transparency");
+      if (storedTransparency) {
+        const value = parseFloat(storedTransparency);
+        setTransparency(value);
+        root.style.setProperty('--card-bg-dark', `hsla(230, 20%, 12%, ${value})`);
+      }
 
-    const storedFontSize = localStorage.getItem("font-size");
-    if (storedFontSize) {
-      const value = parseFloat(storedFontSize);
-      setFontSize(value);
-      root.style.setProperty('--font-scale', value.toString());
-    }
+      const storedFontSize = localStorage.getItem("font-size");
+      if (storedFontSize) {
+        const value = parseFloat(storedFontSize);
+        setFontSize(value);
+        root.style.setProperty('--font-scale', value.toString());
+      }
 
-    const storedAnimation = localStorage.getItem("animation-pattern") as AnimationPattern;
-    if (storedAnimation) {
-      setAnimation(storedAnimation);
-      body.classList.remove("anim-pulse", "anim-flicker", "anim-chase");
-      if (storedAnimation !== "none") {
-        body.classList.add(`anim-${storedAnimation}`);
+      const storedAnimation = localStorage.getItem("animation-pattern") as AnimationPattern;
+      if (storedAnimation) {
+        handleAnimationChange(storedAnimation);
       }
     }
-  }, []);
+  }, [isMounted]);
 
   const handleTransparencyChange = (value: number[]) => {
     const newTransparency = value[0];
@@ -75,10 +75,9 @@ export function Settings() {
 
   const handleAnimationChange = (value: AnimationPattern) => {
     setAnimation(value);
-    const body = document.body;
-    body.classList.remove("anim-pulse", "anim-flicker", "anim-chase");
+    document.documentElement.classList.remove("anim-pulse", "anim-flicker", "anim-chase");
     if (value !== "none") {
-      body.classList.add(`anim-${value}`);
+      document.documentElement.classList.add(`anim-${value}`);
     }
     localStorage.setItem("animation-pattern", value);
   }
