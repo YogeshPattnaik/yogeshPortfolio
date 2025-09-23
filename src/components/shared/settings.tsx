@@ -56,6 +56,7 @@ export function Settings() {
         handleAnimationChange(storedAnimation);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMounted]);
 
   const handleTransparencyChange = (value: number[]) => {
