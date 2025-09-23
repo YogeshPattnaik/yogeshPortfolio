@@ -10,30 +10,50 @@ import {
 } from "@/components/ui/popover";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useEffect, useState } from "react";
+
+type AnimationPattern = "none" | "pulse" | "flicker" | "chase";
 
 export function Settings() {
   const { setTheme, resolvedTheme } = useTheme();
   const [transparency, setTransparency] = useState(0.4);
   const [fontSize, setFontSize] = useState(1.0);
+  const [animation, setAnimation] = useState<AnimationPattern>("none");
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
     const root = document.documentElement;
-    const storedTransparency = localStorage.getItem("glass-transparency");
-    const storedFontSize = localStorage.getItem("font-size");
+    const body = document.body;
 
+    const storedTransparency = localStorage.getItem("glass-transparency");
     if (storedTransparency) {
       const value = parseFloat(storedTransparency);
       setTransparency(value);
-      root.style.setProperty('--card-bg-light', `hsla(240, 67%, 97%, ${value})`);
-      root.style.setProperty('--card-bg-dark', `hsla(240, 10%, 15%, ${value})`);
+      root.style.setProperty('--card-bg-dark', `hsla(230, 20%, 12%, ${value})`);
     }
-     if (storedFontSize) {
+
+    const storedFontSize = localStorage.getItem("font-size");
+    if (storedFontSize) {
       const value = parseFloat(storedFontSize);
       setFontSize(value);
       root.style.setProperty('--font-scale', value.toString());
+    }
+
+    const storedAnimation = localStorage.getItem("animation-pattern") as AnimationPattern;
+    if (storedAnimation) {
+      setAnimation(storedAnimation);
+      body.classList.remove("anim-pulse", "anim-flicker", "anim-chase");
+      if (storedAnimation !== "none") {
+        body.classList.add(`anim-${storedAnimation}`);
+      }
     }
   }, []);
 
@@ -41,8 +61,7 @@ export function Settings() {
     const newTransparency = value[0];
     setTransparency(newTransparency);
     const root = document.documentElement;
-    root.style.setProperty('--card-bg-light', `hsla(240, 67%, 97%, ${newTransparency})`);
-    root.style.setProperty('--card-bg-dark', `hsla(240, 10%, 15%, ${newTransparency})`);
+    root.style.setProperty('--card-bg-dark', `hsla(230, 20%, 12%, ${newTransparency})`);
     localStorage.setItem("glass-transparency", newTransparency.toString());
   };
   
@@ -54,6 +73,15 @@ export function Settings() {
     localStorage.setItem("font-size", newSize.toString());
   };
 
+  const handleAnimationChange = (value: AnimationPattern) => {
+    setAnimation(value);
+    const body = document.body;
+    body.classList.remove("anim-pulse", "anim-flicker", "anim-chase");
+    if (value !== "none") {
+      body.classList.add(`anim-${value}`);
+    }
+    localStorage.setItem("animation-pattern", value);
+  }
 
   if (!isMounted) return null;
 
@@ -82,7 +110,7 @@ export function Settings() {
                 <Button variant={resolvedTheme === 'dark' ? 'default' : 'outline'} size="icon" onClick={() => setTheme("dark")}>
                   <Moon className="h-4 w-4" />
                 </Button>
-                <Button variant="outline" size="icon" onClick={() => setTheme("system")}>
+                <Button variant={resolvedTheme === "system" ? 'default' : 'outline'} size="icon" onClick={() => setTheme("system")}>
                   <Monitor className="h-4 w-4" />
                 </Button>
               </div>
@@ -98,7 +126,7 @@ export function Settings() {
                 onValueChange={handleTransparencyChange}
               />
             </div>
-             <div className="grid gap-2">
+            <div className="grid gap-2">
               <Label htmlFor="font-size">Font Size</Label>
               <Slider
                 id="font-size"
@@ -108,6 +136,20 @@ export function Settings() {
                 value={[fontSize]}
                 onValueChange={handleFontSizeChange}
               />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="animation">Background Animation</Label>
+               <Select value={animation} onValueChange={handleAnimationChange}>
+                <SelectTrigger id="animation">
+                  <SelectValue placeholder="Select pattern" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">None</SelectItem>
+                  <SelectItem value="pulse">Pulse</SelectItem>
+                  <SelectItem value="flicker">Flicker</SelectItem>
+                  <SelectItem value="chase">Chase</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
         </PopoverContent>
