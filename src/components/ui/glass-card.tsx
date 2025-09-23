@@ -10,7 +10,7 @@ export function GlassCard({ children, className }: GlassCardProps) {
   return (
     <div
       className={cn(
-        "bg-[var(--card-bg-dark)] backdrop-blur-lg border border-primary/20 rounded-lg shadow-lg shadow-primary/10",
+        "bg-[var(--card-bg-light)] dark:bg-[var(--card-bg-dark)] backdrop-blur-lg border border-primary/20 rounded-lg shadow-lg shadow-primary/10",
         className
       )}
     >
