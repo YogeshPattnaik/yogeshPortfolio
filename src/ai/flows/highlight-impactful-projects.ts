@@ -89,16 +89,20 @@ const highlightImpactfulProjectsFlow = ai.defineFlow(
   async input => {
     const {repositories} = input;
 
-    const impactfulProjects: string[] = [];
-
-    for (const repoUrl of repositories) {
-      const analysisResult = await analyzeRepositoryTool({
-        repoUrl: repoUrl,
-      });
-      if (analysisResult.isImpactful) {
-        impactfulProjects.push(repoUrl);
-      }
-    }
+    // Run analysis for all repositories in parallel
+    const analysisPromises = repositories.map(repoUrl => 
+      analyzeRepositoryTool({ repoUrl }).then(result => ({
+        repoUrl,
+        isImpactful: result.isImpactful
+      }))
+    );
+    
+    const analysisResults = await Promise.all(analysisPromises);
+    
+    // Filter for impactful projects after all analyses are complete
+    const impactfulProjects = analysisResults
+      .filter(result => result.isImpactful)
+      .map(result => result.repoUrl);
 
     return {impactfulProjects};
   }
