@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { Resend } from "resend";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -40,38 +41,31 @@ export async function sendContactMessage(
   }
   
   const { name, email, message } = validatedFields.data;
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
-  // --- START: Email Sending Logic Placeholder ---
-  // TODO: Replace this section with your chosen email sending service (e.g., Resend, SendGrid, Nodemailer).
-  //
-  // Example using a hypothetical email service:
-  //
-  // import { sendEmail } from 'your-email-service';
-  // try {
-  //   await sendEmail({
-  //     from: 'your-portfolio@your-domain.com',
-  //     to: 'your-email@example.com', // Your personal email address
-  //     subject: `New message from ${name}`,
-  //     html: `<p>You received a new message from your portfolio contact form.</p>
-  //            <p><strong>Name:</strong> ${name}</p>
-  //            <p><strong>Email:</strong> ${email}</p>
-  //            <p><strong>Message:</strong></p>
-  //            <p>${message}</p>`,
-  //   });
-  //
-  // --- END: Email Sending Logic Placeholder ---
-
-
-  // For now, we will log the data to the console and simulate a successful response.
   try {
-    console.log("--- New Contact Form Submission ---");
-    console.log("Name:", name);
-    console.log("Email:", email);
-    console.log("Message:", message);
-    console.log("-----------------------------------");
-    
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    const { data, error } = await resend.emails.send({
+      // IMPORTANT: This 'from' address must be a domain you have verified in your Resend account.
+      // For testing, Resend allows you to use 'onboarding@resend.dev'.
+      from: 'Portfolio Contact Form <onboarding@resend.dev>',
+      // IMPORTANT: Replace this with your personal email address to receive messages.
+      to: ['your-email@example.com'],
+      subject: `New message from ${name} via your portfolio`,
+      reply_to: email,
+      html: `<p>You received a new message from your portfolio contact form.</p>
+             <p><strong>Name:</strong> ${name}</p>
+             <p><strong>Email:</strong> ${email}</p>
+             <p><strong>Message:</strong></p>
+             <p>${message}</p>`,
+    });
+
+    if (error) {
+      console.error("Error sending email:", error);
+      return {
+        message: `An error occurred while sending the email: ${error.message}`,
+        errors: null,
+      };
+    }
 
     return {
       message: "Your message has been sent successfully!",
