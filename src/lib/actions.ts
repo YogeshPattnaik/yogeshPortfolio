@@ -48,8 +48,7 @@ export async function sendContactMessage(
       // IMPORTANT: This 'from' address must be a domain you have verified in your Resend account.
       // For testing, Resend allows you to use 'onboarding@resend.dev'.
       from: 'Portfolio Contact Form <onboarding@resend.dev>',
-      // IMPORTANT: Replace this with your personal email address to receive messages.
-      to: ['your-email@example.com'],
+      to: ['yogieduspace22@gmail.com'],
       subject: `New message from ${name} via your portfolio`,
       reply_to: email,
       html: `<p>You received a new message from your portfolio contact form.</p>
