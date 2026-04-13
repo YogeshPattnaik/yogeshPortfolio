@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -30,6 +31,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  output: 'export',
+  basePath: '',
 };
 
 export default nextConfig;
